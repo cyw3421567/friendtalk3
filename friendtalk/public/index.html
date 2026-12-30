@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>친구톡 - FriendTalk</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="screen">
+      <div class="auth-container">
+        <div class="logo">
+          <div class="logo-icon">💬</div>
+          <h1>친구톡</h1>
+          <p>친구들과 자유롭게 대화하세요</p>
+        </div>
+        <div class="auth-tabs">
+          <button class="tab active" data-tab="login">로그인</button>
+          <button class="tab" data-tab="register">회원가입</button>
+        </div>
+        <form id="login-form" class="auth-form">
+          <input type="text" id="login-username" placeholder="아이디" autocomplete="username" required>
+          <input type="password" id="login-password" placeholder="비밀번호" autocomplete="current-password" required>
+          <button type="submit" class="btn primary">로그인</button>
+        </form>
+        <form id="register-form" class="auth-form hidden">
+          <input type="text" id="reg-username" placeholder="아이디 (3자 이상)" autocomplete="username" required>
+          <input type="text" id="reg-displayname" placeholder="닉네임" required>
+          <input type="password" id="reg-password" placeholder="비밀번호 (4자 이상)" autocomplete="new-password" required>
+          <button type="submit" class="btn primary">회원가입</button>
+        </form>
+        <div id="auth-error" class="error-msg hidden"></div>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-screen" class="screen hidden">
+      <aside id="sidebar">
+        <div class="sidebar-header">
+          <div class="user-info">
+            <div class="avatar" id="my-avatar">?</div>
+            <div>
+              <div class="name" id="my-name">-</div>
+              <div class="status online">온라인</div>
+            </div>
+          </div>
+          <button id="logout-btn" class="icon-btn" title="로그아웃">⏻</button>
+        </div>
+
+        <div class="sidebar-tabs">
+          <button class="side-tab active" data-panel="chats">채팅</button>
+          <button class="side-tab" data-panel="friends">친구</button>
+          <button class="side-tab" data-panel="requests">요청 <span id="request-badge" class="badge hidden">0</span></button>
+        </div>
+
+        <div id="panel-chats" class="panel">
+          <div class="panel-actions">
+            <button id="new-group-btn" class="btn small">+ 그룹 만들기</button>
+          </div>
+          <div id="chat-list" class="list"></div>
+        </div>
+
+        <div id="panel-friends" class="panel hidden">
+          <div class="search-box">
+            <input type="text" id="friend-search" placeholder="친구 검색 / 아이디로 찾기">
+          </div>
+          <div id="search-results" class="list"></div>
+          <div class="section-title">내 친구</div>
+          <div id="friends-list" class="list"></div>
+        </div>
+
+        <div id="panel-requests" class="panel hidden">
+          <div id="requests-list" class="list"></div>
+          <div id="no-requests" class="empty-state">받은 친구 요청이 없습니다</div>
+        </div>
+      </aside>
+
+      <main id="chat-area">
+        <div id="no-chat" class="empty-chat">
+          <div class="empty-icon">💬</div>
+          <h2>대화를 시작하세요</h2>
+          <p>왼쪽에서 채팅방을 선택하거나<br>친구를 추가해보세요</p>
+        </div>
+
+        <div id="active-chat" class="hidden">
+          <header class="chat-header">
+            <button id="back-btn" class="icon-btn mobile-only">←</button>
+            <div class="chat-title">
+              <div class="avatar small" id="chat-avatar">?</div>
+              <div>
+                <div class="name" id="chat-name">-</div>
+                <div class="sub" id="chat-sub">-</div>
+              </div>
+            </div>
+            <button id="members-btn" class="icon-btn hidden" title="멤버">👥</button>
+          </header>
+
+          <div id="messages" class="messages"></div>
+          <div id="typing-indicator" class="typing hidden"><span></span> 입력 중...</div>
+
+          <form id="message-form" class="message-form">
+            <input type="text" id="message-input" placeholder="메시지를 입력하세요..." autocomplete="off">
+            <button type="submit" class="btn send">➤</button>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal" id="group-modal">
+        <h3>새 그룹 만들기</h3>
+        <input type="text" id="group-name" placeholder="그룹 이름">
+        <div class="section-title">친구 선택</div>
+        <div id="group-friends-list" class="checkbox-list"></div>
+        <div class="modal-actions">
+          <button class="btn secondary" id="cancel-group">취소</button>
+          <button class="btn primary" id="create-group">만들기</button>
+        </div>
+      </div>
+
+      <div class="modal hidden" id="members-modal">
+        <h3>그룹 멤버</h3>
+        <div id="members-list" class="list"></div>
+        <div class="modal-actions">
+          <button class="btn secondary" id="close-members">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
